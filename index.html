@@ -1,0 +1,192 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RPG | Fichas dos Investigadores</title>
+  <meta name="description" content="Ecos do Caos Rastejante — fichas dos investigadores da campanha. Toque em um card para abrir a ficha do personagem.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ecos do Caos Rastejante — Fichas dos Investigadores">
+  <meta property="og:description" content="Explore as fichas dos personagens, atributos, PV e Sanidade.">
+  <meta property="og:image" content="img/header.jpg">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    /* Ajuste opcional da altura dos cards da página master */
+    .master-page .card { height: 500px; color: var(--fg); }
+  </style>
+</head>
+<body class="master-page">
+  <header class="hero">
+    <img src="img/header.jpg" alt="Imagem da campanha">
+    <div class="overlay"></div>
+    <div class="info">
+      <h1 class="eldritch-title">Ecos do Caos Rastejante</h1>
+      <p class="subtitle">Toque em um card para abrir a ficha do personagem</p>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="fichas">Fichas</button>
+    <a class="tab" href="historia.html">História</a>
+  </nav>
+
+  <main>
+    <section id="cards" class="grid eldritch-grid"></section>
+  </main>
+
+  <footer class="site-footer">
+    <small>© <span id="year"></span> Ecos do Caos Rastejante — Vinicius Santiano.</small>
+  </footer>
+
+  <!-- players.js removido: agora carregamos via API -->
+  <script>
+    (function(){ return; /* neutralizado, app-index.js faz o render via API */
+      const cardsEl = document.getElementById('cards');
+      const year = document.getElementById('year');
+      if (year) year.textContent = new Date().getFullYear();
+
+      const imgPath = 'img/default.jpg';
+
+      const normalize = (val, max, fallbackMax) => {
+        const value = Number(val);
+        const maxValue = Number(max) || Number(fallbackMax);
+        if (!Number.isFinite(value) || !Number.isFinite(maxValue) || maxValue <= 0) return 0;
+        return Math.max(0, Math.min(100, Math.round((value / maxValue) * 100)));
+      };
+
+      if (cardsEl && window.PLAYERS) {
+        const mkAttr = (label, val) => {
+          const n = Number(val);
+          const display = Number.isFinite(n) ? (n > 0 ? `+${n}` : `${n}`) : '—';
+          return `<div class="attr"><span class="k">${label}</span><span class="v">${display}</span></div>`;
+        };
+
+        const frag = document.createDocumentFragment();
+
+        window.PLAYERS.forEach(p => {
+          const card = document.createElement('a');
+          card.className = 'card card-game';
+          card.href = `player.html?id=${encodeURIComponent(p.id)}`;
+          card.setAttribute('aria-label', `Abrir ficha de ${p.nome || 'personagem'}`);
+
+          const pvPct  = normalize(p.pv,  p.pv_max, 10);
+          const sanPct = normalize(p.san, p.san_max, 100);
+
+          const attrs = p.atributos || {};
+          const imgSrc = p.img || p.imagem || imgPath;
+
+          const getAttr = (...keys) => {
+            for (const key of keys) {
+              const value = attrs?.[key];
+              if (value !== undefined && value !== null && value !== '') return value;
+            }
+            return undefined;
+          };
+
+          const forca = getAttr('for','str');
+          const des   = getAttr('des','dex','agi');
+          const res   = getAttr('res','const');
+          const intel = getAttr('int');
+          const sab   = getAttr('sab','wis');
+          const car   = getAttr('car','cha');
+
+          const attrsHtml = `
+            <div class="attr-row">
+              ${mkAttr('Força:', forca)}
+              ${mkAttr('Destreza:', des)}
+              ${mkAttr('Constituição:', res)}
+            </div>
+            <div class="attr-row">
+              ${mkAttr('Inteligência:', intel)}
+              ${mkAttr('Sabedoria:', sab)}
+              ${mkAttr('Carisma:', car)}
+            </div>
+          `;
+
+          card.innerHTML = `
+            <div class="top-img"><img src="${imgSrc}" alt="Imagem do personagem"></div>
+            <div class="body">
+              <div class="name">${p.nome || '—'}</div>
+              <div class="meta">
+                <span class="pill">Ocupação: ${p.ocupacao || '—'}</span>
+                <span class="pill">Curso: ${p.curso || '—'}</span>
+              </div>
+              <div class="bars">
+                <div class="bar pv" title="Pontos de Vida"><div class="fill" style="width:${pvPct}%"></div></div>
+                <div class="labels"><span>Saúde Física</span><span>${pvPct}%</span></div>
+                <div class="bar san" title="Sanidade"><div class="fill" style="width:${sanPct}%"></div></div>
+                <div class="labels"><span>Sanidade</span><span>${sanPct}%</span></div>
+              </div>
+              <div class="attrs">
+                ${attrsHtml}
+              </div>
+            </div>
+          `;
+
+          frag.appendChild(card);
+        });
+
+        cardsEl.appendChild(frag);
+      } else {
+        console.warn('[cards] window.PLAYERS ausente ou #cards não encontrado.');
+      }
+    })();
+  </script>
+  <!-- floating toggle to force mobile layout for testing or preference -->
+  <button id="forceMobileBtn" class="mobile-toggle" aria-pressed="false" title="Alternar layout móvel">📱</button>
+
+  <script>
+    (function(){
+      // set footer year
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      const body = document.body;
+      const btn = document.getElementById('forceMobileBtn');
+
+      function applyAutoMobile(){
+        try {
+          const url = new URL(window.location.href);
+          const forcedParam = url.searchParams.get('mobile');
+          if (forcedParam === '1'){
+            body.classList.add('force-mobile');
+            if (btn) btn.setAttribute('aria-pressed','true');
+            return;
+          }
+        } catch(e) { /* ignore URL errors on some older browsers */ }
+
+        if (window.innerWidth <= 700) {
+          body.classList.add('force-mobile');
+          if (btn) btn.setAttribute('aria-pressed','true');
+        } else {
+          body.classList.remove('force-mobile');
+          if (btn) btn.setAttribute('aria-pressed','false');
+        }
+      }
+
+      if (btn) {
+        btn.addEventListener('click', function(){
+          const is = body.classList.toggle('force-mobile');
+          btn.setAttribute('aria-pressed', is ? 'true' : 'false');
+          try {
+            const url = new URL(window.location.href);
+            if (is) url.searchParams.set('mobile','1'); else url.searchParams.delete('mobile');
+            window.history.replaceState({}, '', url.toString());
+          } catch(e) { /* ignore */ }
+        });
+      }
+
+      window.addEventListener('resize', applyAutoMobile);
+      document.addEventListener('DOMContentLoaded', applyAutoMobile);
+      applyAutoMobile();
+    })();
+  </script>
+
+  <script src="assets/js/app-index.js"></script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Console do Mestre</title>
+  <meta name="color-scheme" content="dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #06110d;
+      --fg: #e8f5e9;
+      --muted: #a2c3b0;
+      --border: #123225;
+      --accent: #77e29e;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    input, textarea { font: inherit; }
+    .muted { color: var(--muted); }
+
+    .master-shell { max-width: 1340px; margin: 0 auto; padding: 32px 32px 48px; display: flex; flex-direction: column; gap: 24px; min-height: 100vh; }
+    .master-topbar { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-radius: 18px; border: 1px solid rgba(18,50,37,.85); background: linear-gradient(135deg, rgba(11,27,21,.92), rgba(7,18,14,.88)); box-shadow: 0 22px 38px rgba(0,0,0,.45); }
+    .master-topbar__left { display: flex; align-items: center; gap: 16px; }
+    .master-logo { font-family: 'IM Fell English SC', serif; font-size: 1.35rem; letter-spacing: .04em; }
+    .master-tag { padding: .26rem .75rem; border-radius: 999px; border: 1px solid rgba(29,90,67,.45); background: rgba(8,26,19,.55); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .master-topbar__right { display: flex; align-items: center; gap: 18px; }
+    .master-btn { display: inline-flex; align-items: center; justify-content: center; gap: .3rem; padding: .55rem 1.15rem; border-radius: .8rem; border: 1px solid rgba(29,90,67,.6); background: linear-gradient(135deg, rgba(16,36,25,.95), rgba(8,24,17,.9)); color: var(--fg); font-weight: 600; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+    .master-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 24px rgba(119,226,158,.2); border-color: var(--accent); }
+    .master-btn--ghost { background: transparent; border-color: rgba(29,90,67,.45); box-shadow: none; }
+    .master-btn--ghost:hover { background: rgba(13,32,24,.45); }
+    .master-btn--accent { background: linear-gradient(135deg, rgba(119,226,158,.95), rgba(54,179,126,.9)); color: #03110b; border-color: rgba(119,226,158,1); box-shadow: 0 18px 36px rgba(119,226,158,.2); }
+    .master-btn--accent:hover { box-shadow: 0 22px 40px rgba(119,226,158,.28); }
+
+    .master-main { display: grid; grid-template-columns: 330px 1fr; gap: 24px; align-items: start; }
+    .master-sidebar { border-radius: 18px; border: 1px solid rgba(18,50,37,.85); background: rgba(8,26,19,.48); box-shadow: 0 20px 36px rgba(0,0,0,.45); display: flex; flex-direction: column; height: calc(100vh - 200px); min-height: 560px; }
+    .master-sidebar__head { padding: 22px 24px 12px; display: grid; gap: 18px; }
+    .master-sidebar__head h2 { margin: 0; font-size: 1.1rem; letter-spacing: .02em; }
+    .master-search { display: flex; align-items: center; gap: 10px; padding: .55rem .85rem; border-radius: .9rem; border: 1px solid rgba(18,50,37,.7); background: rgba(11,27,21,.6); color: var(--muted); }
+    .master-search span { font-size: 1rem; }
+    .master-search input { width: 100%; background: transparent; border: none; color: var(--fg); }
+    .master-search input:focus { outline: none; }
+    .master-sidebar__list { flex: 1; overflow: auto; padding: 0 12px 12px; display: grid; gap: 10px; }
+    .master-item { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(18,50,37,.65); background: rgba(11,27,21,.5); transition: border-color .2s ease, background .2s ease, transform .2s ease; text-align: left; color: inherit; }
+    .master-item:hover { border-color: var(--accent); background: rgba(13,32,24,.65); transform: translateX(2px); }
+    .master-item.active { border-color: var(--accent); background: rgba(29,90,67,.35); box-shadow: 0 12px 28px rgba(119,226,158,.18); }
+    .master-item__avatar { width: 60px; height: 60px; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,.3); background: #0b1b15; }
+    .master-item__meta { display: grid; gap: 4px; }
+    .master-item__name { font-weight: 700; letter-spacing: .01em; }
+    .master-item__sub { font-size: .82rem; color: var(--muted); }
+    .master-item__pv { font-size: .8rem; padding: .2rem .55rem; border-radius: .75rem; border: 1px solid rgba(29,90,67,.5); background: rgba(8,26,19,.55); color: var(--muted); }
+
+    .master-detail { border-radius: 20px; border: 1px solid rgba(18,50,37,.85); background: rgba(8,26,19,.45); box-shadow: 0 24px 42px rgba(0,0,0,.48); padding: 36px; min-height: calc(100vh - 200px); display: flex; flex-direction: column; }
+    .master-placeholder { margin: auto; text-align: center; max-width: 420px; }
+    .master-placeholder h2 { margin: 0 0 .5rem; }
+    .master-panel { display: flex; flex-direction: column; gap: 32px; }
+    .master-panel__head { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: stretch; }
+    .master-avatar { border-radius: 20px; overflow: hidden; background: #0b1b15; border: 1px solid rgba(18,50,37,.75); box-shadow: 0 18px 36px rgba(0,0,0,.38); }
+    .master-avatar img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3/4; }
+    .master-panel__meta { display: grid; gap: 20px; align-content: start; }
+    .master-panel__meta-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .master-panel__meta-top h1 { margin: 0; font-size: 2rem; letter-spacing: .01em; }
+    .master-id { padding: .3rem .7rem; border-radius: .75rem; border: 1px solid rgba(29,90,67,.5); background: rgba(8,26,19,.55); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    label { display: grid; gap: 6px; font-size: .85rem; color: var(--muted); }
+    input, textarea { width: 100%; padding: .65rem .75rem; border-radius: .75rem; border: 1px solid rgba(18,50,37,.7); background: rgba(8,26,19,.6); color: var(--fg); }
+    input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(119,226,158,.15); }
+    .master-basic-grid { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .master-grid { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+    .master-grid--wide { grid-template-columns: minmax(0, 1fr); }
+    .master-card { border: 1px solid rgba(18,50,37,.75); border-radius: 18px; background: rgba(11,27,21,.55); box-shadow: 0 18px 32px rgba(0,0,0,.35); display: flex; flex-direction: column; }
+    .master-card h2 { margin: 0; padding: 20px 24px 0; font-size: 1.05rem; }
+    .master-card__head { padding: 20px 24px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .master-card__body { padding: 20px 24px 28px; display: grid; gap: 16px; }
+    .master-status-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .master-attr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .master-inv-list { display: grid; gap: 12px; }
+    .master-inv-row { display: grid; grid-template-columns: minmax(0, 1fr) 100px 52px; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(18,50,37,.7); background: rgba(8,26,19,.6); }
+    .master-inv-row button { width: 52px; height: 42px; border-radius: .85rem; border: 1px solid rgba(29,90,67,.55); background: rgba(11,27,21,.75); color: var(--muted); font-size: 1.2rem; transition: border-color .2s ease, color .2s ease, background .2s ease; }
+    .master-inv-row button:hover { border-color: var(--accent); color: var(--accent); background: rgba(11,27,21,.95); }
+    .master-card textarea { min-height: 160px; resize: vertical; }
+    .master-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid rgba(18,50,37,.65); padding-top: 18px; }
+    .master-footer__actions { display: flex; align-items: center; gap: 12px; }
+
+    @media (max-width: 1180px) {
+      .master-main { grid-template-columns: 1fr; }
+      .master-sidebar { height: auto; min-height: auto; }
+      .master-detail { min-height: auto; }
+      .master-panel__head { grid-template-columns: 1fr; }
+      .master-basic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .master-status-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body class="master-desk">
+  <div class="master-shell">
+    <header class="master-topbar">
+      <div class="master-topbar__left">
+        <a href="index.html" class="master-logo">Ecos do Caos</a>
+        <span class="master-tag">Console do Mestre</span>
+      </div>
+      <div class="master-topbar__right">
+        <span class="muted" id="masterUser"></span>
+        <button id="masterLogout" type="button" class="master-btn master-btn--ghost">Sair</button>
+      </div>
+    </header>
+
+    <main class="master-main">
+      <aside class="master-sidebar">
+        <div class="master-sidebar__head">
+          <h2>Investigadores</h2>
+          <label class="master-search">
+            <span aria-hidden="true">🔍</span>
+            <input id="masterSearch" type="search" placeholder="Buscar por nome ou id..." />
+          </label>
+        </div>
+        <div class="master-sidebar__list" id="masterList" role="listbox" aria-label="Lista de personagens"></div>
+      </aside>
+
+      <section class="master-detail">
+        <div class="master-placeholder" id="masterPlaceholder">
+          <h2>Selecione um personagem</h2>
+          <p>Use a lista ao lado para carregar os dados e editar pericias, inventario ou status.</p>
+        </div>
+
+        <form id="masterForm" class="master-panel" hidden autocomplete="off">
+          <header class="master-panel__head">
+            <div class="master-avatar">
+              <img id="masterImg" src="img/default.jpg" alt="Retrato do personagem" />
+            </div>
+            <div class="master-panel__meta">
+              <div class="master-panel__meta-top">
+                <h1 id="masterName">-</h1>
+                <div class="master-id" id="masterIdBadge">ID</div>
+              </div>
+              <p id="masterSubtitle" class="muted"></p>
+              <div class="master-basic-grid">
+                <label>
+                  Ocupacao
+                  <input id="fieldOcupacao" type="text" />
+                </label>
+                <label>
+                  Curso
+                  <input id="fieldCurso" type="text" />
+                </label>
+                <label>
+                  Nivel
+                  <input id="fieldNivel" type="number" min="1" />
+                </label>
+                <label>
+                  URL da imagem
+                  <input id="fieldImg" type="text" placeholder="https://..." />
+                </label>
+              </div>
+            </div>
+          </header>
+
+          <section class="master-grid">
+            <div class="master-card">
+              <h2>Status</h2>
+              <div class="master-card__body master-status-grid">
+                <label>
+                  PV Atual
+                  <input id="fieldPv" type="number" min="0" />
+                </label>
+                <label>
+                  PV Max
+                  <input id="fieldPvMax" type="number" min="0" />
+                </label>
+                <label>
+                  Sanidade Atual
+                  <input id="fieldSan" type="number" min="0" />
+                </label>
+                <label>
+                  Sanidade Max
+                  <input id="fieldSanMax" type="number" min="0" />
+                </label>
+              </div>
+            </div>
+
+            <div class="master-card">
+              <h2>Atributos</h2>
+              <div class="master-card__body master-attr-grid">
+                <label>
+                  Forca
+                  <input id="attrFor" type="number" />
+                </label>
+                <label>
+                  Constituicao
+                  <input id="attrCon" type="number" />
+                </label>
+                <label>
+                  Destreza
+                  <input id="attrDes" type="number" />
+                </label>
+                <label>
+                  Inteligencia
+                  <input id="attrInt" type="number" />
+                </label>
+                <label>
+                  Sabedoria
+                  <input id="attrSab" type="number" />
+                </label>
+                <label>
+                  Carisma
+                  <input id="attrCar" type="number" />
+                </label>
+              </div>
+            </div>
+
+            <div class="master-card">
+              <h2>Pericias</h2>
+              <div class="master-card__body">
+                <p class="muted">Uma pericia por linha. O jogador visualiza, mas nao edita.</p>
+                <textarea id="fieldPericias" rows="8" placeholder="Pericia 1&#10;Pericia 2"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <section class="master-grid master-grid--wide">
+            <div class="master-card">
+              <div class="master-card__head">
+                <h2>Inventario</h2>
+                <button type="button" id="btnInvAdd" class="master-btn master-btn--accent">Adicionar item</button>
+              </div>
+              <div class="master-card__body">
+                <div id="masterInvList" class="master-inv-list"></div>
+              </div>
+            </div>
+
+            <div class="master-card">
+              <h2>Notas</h2>
+              <div class="master-card__body">
+                <textarea id="fieldNotas" rows="10" placeholder="Notas do personagem..."></textarea>
+              </div>
+            </div>
+          </section>
+
+          <footer class="master-footer">
+            <div id="masterStatus" class="muted"></div>
+            <div class="master-footer__actions">
+              <button type="button" id="btnRefresh" class="master-btn master-btn--ghost">Recarregar</button>
+              <button type="submit" class="master-btn master-btn--accent">Salvar alteracoes</button>
+            </div>
+          </footer>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/js/master.js"></script>
+</body>
+</html>

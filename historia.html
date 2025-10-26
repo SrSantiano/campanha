@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>História em Transe | Capítulos</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    :root{
+      --bg:#000; --fg:#e8e8e8; --muted:#a2a2a2;
+      --accent:#77e29e; --border:#222; --tabbg:#0f0f0f;
+    }
+    html,body{ margin:0; padding:0; color:var(--fg); font-family:Inter,system-ui,sans-serif; scroll-behavior:smooth; background-color:var(--bg); position:relative; }
+
+    /* overlay escura para manter contraste de leitura */
+    /* overlay movida para .page-bg */
+    body::before{ content:none; }
+
+    /* Camada fixa de fundo com overlay + imagem */
+    .page-bg{ position:fixed; inset:0; z-index:-1; pointer-events:none;
+      background: linear-gradient(rgba(0,0,0,.82), rgba(0,0,0,.82)), url('imagens/bg.jpg');
+      background-position:center; background-size:cover; background-repeat:no-repeat; }
+    /* Se quiser padrão repetido, adicione a classe .pattern no body */
+    body.pattern .page-bg{ background: linear-gradient(rgba(0,0,0,.82), rgba(0,0,0,.82)), url('imagens/bg.jpg'); background-size:auto; background-repeat:repeat; }
+
+    /* HERO */
+    header.hero{ position:relative; height:220px; overflow:hidden; border-bottom:2px solid var(--border); }
+    .hero img{ width:100%; height:100%; object-fit:cover; filter:brightness(.5) contrast(1.1); }
+    .hero .overlay{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.85)); }
+    .hero .info{ position:absolute; bottom:1rem; left:1rem; color:var(--fg); }
+    .hero .info h1{ margin:0; font-family:'IM Fell English SC', serif; font-size:clamp(1.8rem,4vw,2.4rem); }
+
+    /* Tabs strip (rolagem horizontal) */
+    .tabs-wrap{ position:sticky; top:0; z-index:5; background:linear-gradient(#0a0a0a,#0a0a0a) padding-box; border-bottom:1px solid var(--border); }
+    .tabs-wrap::before, .tabs-wrap::after{ content:""; position:absolute; top:0; bottom:0; width:24px; pointer-events:none; }
+    .tabs-wrap::before{ left:0; background:linear-gradient(90deg, #0a0a0a 40%, transparent); }
+    .tabs-wrap::after{ right:0; background:linear-gradient(270deg, #0a0a0a 40%, transparent); }
+
+    .tabs{ display:flex; gap:.5rem; flex-wrap:nowrap; max-width:1000px; margin:0 auto; padding:.75rem 1rem; overflow-x:auto; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity; }
+    .tab{ border:1px solid var(--border); background:var(--tabbg); color:var(--fg); padding:.45rem .7rem; border-radius:.5rem; text-decoration:none; cursor:pointer; font-size:.95rem; flex:0 0 auto; scroll-snap-align:start; }
+    .tab[aria-selected="true"]{ outline:2px solid #1d5a43; color:#dff7ea; }
+    .tab--right{ margin-left:auto; }
+
+    /* Content */
+    main{ max-width:900px; margin:0 auto; padding:1.25rem 1rem 3rem; line-height:1.85; }
+    .pane h2{ font-family:'IM Fell English SC',serif; color:var(--accent); font-size:1.6rem; margin:0 0 .75rem; }
+    .pane h3{ font-family:'IM Fell English SC',serif; color:#cdebd7; font-size:1.15rem; margin:1.2rem 0 .5rem; }
+    p{ margin:.9rem 0; text-align:justify; }
+    em.time{ color:#bbb; font-style:normal; font-size:.95rem; }
+    blockquote{ margin:1rem 0; padding:.75rem 1rem; border-left:3px solid #1d5a43; background:#0c0c0c; color:#ddd; }
+    blockquote em{ color:#cfead9; }
+    hr.scene{ border:0; height:1px; background:linear-gradient(90deg, transparent, #333, transparent); margin:2rem 0; }
+
+    /* Progressive enhancement: esconder panes só se JS ativo */
+    .js .pane{ display:none; }
+    .js .pane.is-visible{ display:block; }
+
+    /* Scrollbar das abas */
+    .tabs{ scrollbar-width:thin; scrollbar-color:#2a2a2a transparent; }
+    .tabs::-webkit-scrollbar{ height:8px; }
+    .tabs::-webkit-scrollbar-track{ background:transparent; }
+    .tabs::-webkit-scrollbar-thumb{ background:#2a2a2a; border-radius:6px; }
+    .tabs::-webkit-scrollbar-thumb:hover{ background:#3a3a3a; }
+
+    /* Footer */
+    footer{ padding:1rem; text-align:center; color:var(--muted); border-top:1px solid var(--border); font-size:.85rem; }
+    footer a{ color:var(--accent); }
+
+    /* Botão voltar ao topo */
+    .back-top-btn{ margin-top:.9rem; display:inline-flex; align-items:center; gap:.5rem; border:1px solid var(--border); background:#0f0f0f; color:var(--fg); padding:.55rem .9rem; border-radius:.6rem; cursor:pointer; font-size:.95rem; }
+    .back-top-btn:hover{ border-color:#1d5a43; box-shadow:0 0 0 1px #1d5a43 inset; }
+    .back-top-btn:active{ transform:translateY(1px); }
+    .back-top-btn svg{ width:16px; height:16px; }
+  </style>
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <header class="hero">
+    <img src="img/header.jpg" alt="Imagem da campanha">
+    <div class="overlay"></div>
+    <div class="info">
+      <h1>Ecos do Caos Rastejante — Capítulos</h1>
+    </div>
+  </header>
+
+  <!-- TABS -->
+  <div class="tabs-wrap" role="tablist" aria-label="Capítulos da história">
+    <div class="tabs">
+      <a href="index.html" class="tab tab--right" title="Voltar às fichas">← Fichas</a>
+      <button class="tab" role="tab" id="t-cap-00" data-tab="cap-00" aria-controls="cap-00" aria-selected="true">00 — Projeto de Extensão</button>
+      <button class="tab" role="tab" id="t-cap-01" data-tab="cap-01" aria-controls="cap-01" aria-selected="false">01 — Memórias Mortais</button>
+      <button class="tab" role="tab" id="t-cap-02" data-tab="cap-02" aria-controls="cap-02" aria-selected="false">02 — Ritual</button>
+      <button class="tab" role="tab" id="t-cap-03" data-tab="cap-03" aria-controls="cap-03" aria-selected="false">03 — O Grito</button>
+      
+    </div>
+  </div>
+
+  <main>
+    <!-- CAP 00 -->
+    <section id="cap-00" class="pane is-visible" role="tabpanel" aria-labelledby="t-cap-00">
+      <h2>00 — Projeto de Extensão</h2>
+      <p>Era uma manhã clara de segunda-feira em Iporá, e a cidade ainda comentava sobre a estranha caixa encontrada no lote de João Francisco. Boatos circulavam desde o final das férias: artefatos antigos, documentos misteriosos e até rumores de uma possível parceria da UEG com instituições de fora. A volta às aulas nunca gerara tanta ansiedade.</p>
+      <p>Quando os alunos receberam a mensagem do professor João Paulo, o clima de expectativa só aumentou. Era oficial: um projeto de extensão iria reunir uma equipe para catalogar e escanear os documentos. Para todos, aquele era o tipo de oportunidade que poderia marcar não só a universidade, mas suas próprias vidas.</p>
+      <p>Verônica, a caminho do trabalho no supermercado, parou por um instante ao ler a mensagem no celular. Sorriu. A rotina cansativa parecia mais leve ao imaginar que faria parte de algo maior, talvez até histórico.</p>
+      <p>Marília, estudante de Letras, já se arrumava para a aula enquanto relia a mensagem. Apaixonada por idiomas e por tudo que envolvia a linguística, sentia um frio na barriga. Pensava nas possibilidades de tradução daqueles documentos e como isso poderia abrir caminhos de pesquisa — além de ser uma forma de unir sua paixão à prática. Ela também dava aulas de inglês em uma escola da cidade, e não escondia o orgulho de estar envolvida em algo que poderia ganhar alcance internacional.</p>
+      <p>Pedro acordara cedo, preparou seu baseado e, depois de tragar a primeira fumaça, leu a mensagem do professor. Sorriu satisfeito. Rapidamente respondeu confirmando interesse e presença na primeira reunião. Poucos minutos depois, recebeu uma nova mensagem de João Paulo:</p>
+      <blockquote>— <em>“Pedro, como é o nome daquele amigo de vocês, que é artesão, que sempre tá com a gente aqui na UEG?”</em><br>
+      — <em>“Me envie o contato dele, querido. Surgiu a oportunidade de colocar alguém da comunidade e eu quero convidar para o nosso projeto de extensão também.”</em></blockquote>
+      <p>Pedro não demorou a responder, enviando o contato de Calebe. Alguns minutos depois, Calebe recebeu um áudio de João Paulo, convidando-o a se juntar ao projeto. Embora não fosse aluno da UEG, sempre frequentava o campus, participando de rodas, eventos e atividades. Ouvir o convite diretamente do professor o deixou empolgado. Talvez mais do que os outros, ele via nisso a chance de novamente se envolver no meio acadêmico — mesmo sem estar oficialmente matriculado.</p>
+      <p>Thiago, por sua vez, tomou seu café forte e saiu correndo pelas ruas da Vila Brasília. O corpo pulsava energia, a mente leve, mas empolgada com a novidade. A mensagem de João Paulo parecia um prenúncio de que aquele semestre seria diferente. Cada passada acelerada era como correr em direção a algo grandioso.</p>
+      <p>Enquanto isso, João Paulo ainda tentava se recuperar da noite mal dormida. Os pesadelos não lhe saíam da cabeça. Em seus sonhos, corredores infinitos se multiplicavam diante de seus olhos, cada porta levando a outra sala mais escura que a anterior. Vozes sussurravam em línguas que ele não conhecia, mas compreendia. No centro, uma figura alta e esguia, envolta em sombras, sorria com um rosto que mudava a cada piscada — ora humano, ora bestial, ora uma máscara dourada brilhando sob uma luz vermelha.</p>
+      <blockquote><strong>“O conhecimento tem preço, professor…”</strong></blockquote>
+      <p>O chão se abriu, revelando um céu invertido, onde estrelas se moviam de forma impossível, formando padrões que pulsavam como feridas abertas. Quando tentou desviar o olhar, a figura aproximou-se, estendendo a mão fina, de dedos longos demais.</p>
+      <p>E então, num instante perturbador, o rosto da criatura mudou. Era Vinícius. Seu aluno.</p>
+      <p>João Paulo acordou ofegante, coberto de suor frio. O relógio marcava quase meio-dia. Tentou afastar a lembrança, mas a sensação persistia, latejando como um aviso que não queria se apagar.</p>
+    </section>
+
+    <!-- CAP 01 -->
+    <section id="cap-01" class="pane" role="tabpanel" aria-labelledby="t-cap-01">
+      <h2>01 — Memórias Mortais</h2>
+      <h3><em class="time">16:30h</em> — Vinícius chega à UEG</h3>
+      <p>Com a nova chave do laboratório de História em mãos. Desde o dia anterior, quando a equipe de João Francisco deixara a caixa sobre a mesa, haviam exigido reforço nas trancas das portas. Subia as escadas com seus equipamentos, ansioso para começar a preparar tudo. João Paulo havia dado ordens expressas: ninguém deveria abrir a caixa. Antes, precisariam registrar cada detalhe de como ela fora selada, preservada intacta por tanto tempo.</p>
+      <p>No entanto, ao entrar no laboratório, Vinícius parou confuso. Não estava com a mochila nas costas. Podia jurar que sentira o peso durante todo o trajeto, lembrava claramente de tê-la tirado do carro.</p>
+      <blockquote>— <em>Eu tenho que parar de fumar maconha… Pelo menos nesses dias. Vou precisar encarar isso com seriedade.</em></blockquote>
+      <p>Trancou a porta novamente e desceu as escadas. Ao abrir o carro, lá estava a mochila no banco de trás, intacta. Soltou um suspiro cansado. Talvez tivesse exagerado no beck. Aquela florzinha estava caprichada.</p>
+      <p>Quando voltou, antes mesmo de alcançar os últimos degraus, viu a porta do laboratório aberta. Um arrepio percorreu-lhe a espinha. Tinha certeza de que a havia trancado. Por um instante duvidou da própria sanidade. Tirou a garrafa de água da mochila, tomou um gole fundo e entrou.</p>
+      <p>Enquanto retirava seus equipamentos, uma voz ecoou, sem vir de lugar algum. Era suave, mas impossível de ignorar:</p>
+      <blockquote>— <em>“Você ainda se lembra das orações? Aquelas palavras vazias que repetia todos os domingos… Não acredita mais nelas, mas o vazio continua o mesmo, não é? Você se acha melhor do que aquelas pessoas ainda?”</em></blockquote>
+      <p>Vinícius congelou. A voz prosseguiu, cortante:</p>
+      <blockquote>— <em>“Você se arrepende de ter filhos. No fundo sabe que será para eles o que seu pai foi para você: ausência, peso, rancor. Eles carregarão suas falhas como herança. Assim é a humanidade: um ciclo de miséria que se disfarça de amor.”</em></blockquote>
+      <p>O coração acelerou. As mãos tremiam enquanto tentava ignorar o que ouvira. Mas a sensação era a mesma do sonho que tivera na noite anterior: alguém — ou algo — estava observando cada fragmento de sua vida.</p>
+      <p>De canto de olho, percebeu algo se mover. Nas paredes do laboratório, os olhos que costumava rabiscar nos cadernos de adolescente pareciam o observavam em silêncio. Mas quando virava a cabeça, não havia nada.</p>
+      <p>Então ouviu a voz doce e familiar de sua mãe:</p>
+      <blockquote>— <em>“Vini, eu estou tão orgulhosa… agora é a sua chance. Você finalmente vai ser reconhecido pelo seu potencial, vai ter dinheiro para vir ver a mamãe, a Lê, a Sofia… o Kaio tá doido pra te ver também.”</em></blockquote>
+      <p>O coração de Vinícius se aqueceu por um instante… mas a voz não cessou.</p>
+      <blockquote>— <em>“Vamos abrir a caixa. Você precisa ver o que tem dentro antes de todos. Esse seu orientador tá é com medo de você estragar alguma coisa. Mas eu conheço você: quando quer fazer, você faz certo.”</em></blockquote>
+      <p>…até que a memória se torceu em pesadelo: o quarto da infância, o medo, a humilhação. A porta se abriu — não era sua mãe. Uma figura esguia, impossível, com máscara alongada e membros compridos, falou:</p>
+      <blockquote>— <em>“Você nunca será alguém. A morte de seu irmão foi um erro da sorte. Era ele o filho favorito. Você… você devia ter ido no lugar dele.”</em></blockquote>
+      <p>Um chicote de sombras ergueu-se — e, num piscar, ele estava de volta ao laboratório. A caixa intacta. Lágrimas. Respiração aos soluços.</p>
+      <p><strong>Ele abriu a caixa.</strong></p>
+    </section>
+
+    <!-- CAP 02 -->
+    <section id="cap-02" class="pane" role="tabpanel" aria-labelledby="t-cap-02">
+      <h2>02 — Ritual</h2>
+      <h3><em class="time">18:00h</em> — O dia apaga</h3>
+      <p>O céu de Iporá estava tão escuro quanto uma noite profunda. O dia havia se apagado de repente, como se alguém tivesse soprado a luz para fora do mundo. Os postes da quadra já estavam acesos, e as sombras longas se esticavam pelo cimento frio.</p>
+      <p>Sentado em uma cadeira de plástico, seu celular em cima da mesa, tocava <em>Demon Days</em> — Gorillaz. De forma tranquila, como se nada de diferente estivesse acontecendo, Pedro bolava um fino para esperar os companheiros. Antes de terminar, Calebe chegou com Marília e Verônica. Thiago foi o último a aparecer, rindo e gritando alto:</p>
+      <blockquote>— <em>“Auuuuuhhhhh! Trem doido, agora endoidou de vez mesmo! Vocês viram? Cinco horas e já tava tudo escuro!”</em></blockquote>
+      <p>Risos. O beck girando. Ideias de música nova. E, por baixo do cotidiano, um peso estranho — como se o mundo lá fora tivesse mudado junto com a noite adiantada.</p>
+      <p>Terminado o círculo, Calebe se levantou:</p>
+      <blockquote>— <em>“Bora tomar uma água antes de entrar? Minha garganta tá seca.”</em></blockquote>
+      <p>Foram. O ar parecia denso, os passos ecoavam mais alto. Marília olhou o céu, buscando normalidade no “tempo doido”.</p>
+    </section>
+
+    <!-- CAP 03 -->
+    <section id="cap-03" class="pane" role="tabpanel" aria-labelledby="t-cap-03">
+      <h2>03 — O Grito</h2>
+      <h3><em class="time">18:25h</em> — O som que não é humano</h3>
+      <p>Enquanto se inclinavam sobre o bebedouro — a água correndo fria —, o silêncio da noite precoce foi rasgado.</p>
+      <p><strong>Um grito.</strong></p>
+      <p>Não era humano. Alto demais, longo demais, como se viesse das entranhas da terra. O som esticou-se por segundos que pareceram minutos, até virar um lamento metálico, distorcido.</p>
+      <p>Marília deixou a água escorrer e correu; encontrou JP no corredor. Verônica engoliu seco, Calebe arregalou os olhos, Pedro tentou rir (sem voz), Thiago deixou a garrafa cair e tilintar.</p>
+      <blockquote>— <em>“Cês ouviram isso…?”</em></blockquote>
+      <p>Na secretaria, João Paulo congelou; depois, passos, vozes, correria. Ele alcançou o pátio, reuniu os estudantes e subiu com eles ao laboratório.</p>
+      <p>Corredor silencioso, fluorescentes zumbindo. Porta entreaberta. JP empurra. O rosto se contorce em pavor.</p>
+      <p><strong>Lá estava Vinícius.</strong></p>
+      <p>Corpo caído no canto. A caixa aberta. Documentos espalhados. Um silêncio mais insuportável do que o grito que os trouxera.</p>
+      <p style="text-align:center; color:var(--muted); font-size:.95rem; margin-top:2rem;">[ Fim do trecho ] — volte às <a href="index.html">fichas dos investigadores</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <small>© <span id="year"></span> Campanha <strong>Ecos do Caos Rastejante</strong></small>
+    <br>
+    <button id="backTop" class="back-top-btn" type="button" aria-label="Voltar ao topo">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 5l-7 7m7-7l7 7m-7-7v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Voltar ao topo
+    </button>
+  </footer>
+
+  <script>
+    // Progressive enhancement flag
+    document.body.classList.add('js');
+
+    // Tabs behavior + deep link
+    (function(){
+      const tabs = Array.from(document.querySelectorAll('.tab[role="tab"]'));
+      const panes = Array.from(document.querySelectorAll('.pane'));
+      const byId = id => document.getElementById(id);
+
+      function show(id){
+        panes.forEach(p => p.classList.toggle('is-visible', p.id === id));
+        tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === id)));
+        history.replaceState(null, '', '#'+id);
+        const h2 = byId(id)?.querySelector('h2');
+        if (h2) h2.setAttribute('tabindex','-1'), h2.focus({preventScroll:true});
+        // traz a aba ativa para dentro da área visível
+        const activeTab = document.querySelector(`.tab[data-tab="${id}"]`);
+        const scroller = document.querySelector('.tabs');
+        if (activeTab && scroller){
+          const tRect = activeTab.getBoundingClientRect();
+          const sRect = scroller.getBoundingClientRect();
+          if (tRect.left < sRect.left || tRect.right > sRect.right){
+            scroller.scrollTo({ left: activeTab.offsetLeft - 16, behavior: 'smooth' });
+          }
+        }
+      }
+
+      tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.tab)));
+
+      const initial = location.hash.replace('#','');
+      const first = tabs[0]?.dataset.tab;
+      show(panes.some(p => p.id === initial) ? initial : first);
+
+      window.addEventListener('hashchange', () => {
+        const target = location.hash.replace('#','');
+        if (panes.some(p => p.id === target)) show(target);
+      });
+    })();
+
+    // Rolagem lateral suave para as abas (wheel + drag)
+    (function(){
+      const scroller = document.querySelector('.tabs');
+      if (!scroller) return;
+      scroller.addEventListener('wheel', (e)=>{
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)){
+          scroller.scrollLeft += e.deltaY; e.preventDefault();
+        }
+      }, { passive:false });
+      let isDown=false, startX=0, startLeft=0;
+      const onDown = (e)=>{ isDown=true; startX=(e.touches? e.touches[0].clientX : e.clientX); startLeft=scroller.scrollLeft; scroller.classList.add('dragging'); };
+      const onMove = (e)=>{ if(!isDown) return; const x=(e.touches? e.touches[0].clientX : e.clientX); scroller.scrollLeft = startLeft - (x - startX); };
+      const onUp = ()=>{ isDown=false; scroller.classList.remove('dragging'); };
+      scroller.addEventListener('mousedown', onDown);
+      scroller.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+      scroller.addEventListener('touchstart', onDown, {passive:true});
+      scroller.addEventListener('touchmove', onMove, {passive:true});
+      window.addEventListener('touchend', onUp, {passive:true});
+    })();
+
+    // Footer: ano + voltar ao topo
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const backBtn = document.getElementById('backTop');
+    if (backBtn) backBtn.addEventListener('click', ()=> window.scrollTo({ top: 0, behavior: 'smooth' }));
+  </script>
+</body>
+</html>

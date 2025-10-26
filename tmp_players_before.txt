@@ -1,0 +1,80 @@
+// Edite este arquivo para adicionar/alterar players.
+// Campo obrigatório: id (slug único) e nome.
+// Você pode remover/alterar qualquer um dos exemplos abaixo.
+window.PLAYERS = [
+  {
+    id: "thiago",
+    nome: "Thiago",
+    img: "img/thiago.png",
+    idade:"22",
+    ocupacao: "Estudante",
+    curso: "História",
+    pv: 100,
+    san: 97,
+    nivel: 1,
+    atributos: { for: 0, res:0, agi: 0, int: 0, car: 0, sab: 0 },
+    pericias: ["História Moderna", "Filosofia", "Motos", "Percepção"],
+    inventario: [{ nome: "Lanterna", qtd: 1 }, { nome: "Celular", qtd: 1 }],
+    notas: "Coluna machucada, amante de motos, natureza,  filosofia,  ."
+  },
+  {
+    id: "pedro",
+    nome: "Pedro",
+    img: "img/pedro.png",
+    idade:"22",
+    ocupacao: "Estudante",
+    curso: "História",
+    pv: 100,
+    san: 97,
+    nivel: 1,
+    atributos: { for: 2, res:1, agi: 3, int: 2, car: 3, sab: 1 },
+    pericias: ["Corrida", "Luta"],
+    inventario: [{ nome: "Kit Fumo", qtd: 1 },{ nome: "Caderno e Caneta", qtd: 1 },{ nome: "Isqueiro Bic", qtd: 1 }],
+    notas: "Músico; não faz algo a não ser que esteja com vontade, gosta de história mas tem dificuldade de se dedicar"
+  },
+  {
+    id: "veronica",
+    nome: "Verônica",
+    img: "img/veronica.jpg",
+    idade:"22",
+    ocupacao: "Estudante",
+    curso: "Biologia",
+    pv: 100,
+    san: 97,
+    nivel: 1,
+    atributos: { for: 2, res:3, agi: 1, int: 2, car: 2, sab: 1 },
+    pericias: ["Investigação", "Primeiros Socorros"],
+    inventario: [{ nome: "Kit médico", qtd: 1 },{ nome: "Kit médico", qtd: 1 }],
+    notas: "Boa em evidências e documentação."
+  },
+  {
+    id: "marilia",
+    nome: "Marília",
+    img: "img/marilia.jpg",
+    idade:"22",
+    ocupacao: "Professora/Estudante",
+    curso: "Letras",
+    pv: 100,
+    san: 97,
+    nivel: 1,
+    atributos: { for: 0, res:0, agi: 0, int: 0, car: 0, sab: 0 },
+    pericias: ["Ocultismo", "Empatia"],
+    inventario: [{ nome: "Diário antigo", qtd: 1 }],
+    notas: "Sensível a sinais e símbolos."
+  },
+   {
+    id: "calebe",
+    nome: "Calebe",
+    img: "img/calebe.jpg",
+    idade:"22",
+    ocupacao: "Artesão",
+    curso: "nenhum",
+    pv: 100,
+    san: 97,
+    nivel: 1,
+    atributos: { for: 3, res:2, agi: 2, int: 2, car: 0, sab: 0 },
+    pericias: ["Ocultismo", "Empatia"],
+    inventario: [{ nome: "Diário antigo", qtd: 1 }],
+    notas: "Sensível a sinais e símbolos."
+  }
+];

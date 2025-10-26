@@ -1,0 +1,89 @@
+// Enhancements and accessibility fixes for the cards grid
+(function(){
+  const byId = (id) => document.getElementById(id);
+
+  // Year in footer
+  const y = byId('year');
+  if (y) y.textContent = new Date().getFullYear();
+
+  const fallbackImg = 'img/default.jpg';
+
+  // Improve hero image loading
+  const heroImg = document.querySelector('header.hero img');
+  if (heroImg) {
+    heroImg.loading = 'eager';
+    heroImg.decoding = 'async';
+  }
+
+  const grid = byId('cards');
+  if (!grid) return;
+
+  // Semantics for list/grid
+  grid.setAttribute('role', 'list');
+  const nav = document.querySelector('nav.tabs');
+  if (nav) nav.setAttribute('aria-label', 'Navegação principal');
+  const tabBtn = document.querySelector('nav.tabs .tab[data-tab="fichas"]');
+  if (tabBtn) tabBtn.setAttribute('type', 'button');
+  const histLink = document.querySelector('nav.tabs a[href="historia.html"]');
+  if (histLink) histLink.textContent = 'História';
+
+  // If cards already exist (built inline), enhance them; otherwise, no-op.
+  const cards = grid.querySelectorAll('a.card.card-game');
+  cards.forEach(card => {
+    card.setAttribute('role', 'listitem');
+
+    const name = (card.querySelector('.name')?.textContent || 'personagem').trim();
+
+    // Image enhancements
+    const img = card.querySelector('.top-img img');
+    if (img) {
+      const expectedAlt = `Imagem do personagem: ${name}`;
+      if (!img.alt || img.alt === 'Imagem do personagem') img.alt = expectedAlt;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      if (!img.width) img.width = 800; // helps layout stability (virtual)
+      if (!img.height) img.height = 800;
+      img.addEventListener('error', () => {
+        if (img.src.includes('default.jpg')) return; // avoid loops
+        img.src = fallbackImg;
+      }, { once: true });
+    }
+
+    // Label fixes (mojibake -> proper Portuguese)
+    const labelFix = (sel, from, to) => {
+      const el = card.querySelector(sel);
+      if (!el) return;
+      const t = el.textContent || '';
+      if (t.includes(from)) el.textContent = t.replace(from, to);
+    };
+
+    // Bars labels
+    const labels = card.querySelectorAll('.bars .labels');
+    if (labels[0]) {
+      const left = labels[0].querySelector('span:first-child');
+      if (left) left.textContent = 'Saúde Física';
+    }
+    if (labels[1]) {
+      const left = labels[1].querySelector('span:first-child');
+      if (left) left.textContent = 'Sanidade';
+    }
+
+    // Pills
+    card.querySelectorAll('.pill').forEach(pill => {
+      let t = pill.textContent || '';
+      t = t.replace(/Ocupa.?.?o:/i, 'Ocupação:').replace(/Curso:/i, 'Curso:');
+      pill.textContent = t;
+    });
+
+    // Attribute labels in order
+    const keys = card.querySelectorAll('.attr .k');
+    const fixed = ['Força:', 'Destreza:', 'Constituição:', 'Inteligência:', 'Sabedoria:', 'Carisma:'];
+    keys.forEach((k, i) => { if (fixed[i]) k.textContent = fixed[i]; });
+
+    // Fallback for missing numeric values to show “N/A”
+    card.querySelectorAll('.attr .v').forEach(v => {
+      const t = (v.textContent || '').trim();
+      if (!t || t === '�"') v.textContent = 'N/A';
+    });
+  });
+})();

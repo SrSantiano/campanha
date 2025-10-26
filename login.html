@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Entrar — Ecos do Caos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    :root{ color-scheme:dark; }
+    body{ background:var(--bg); color:var(--fg); font-family:Inter,system-ui,sans-serif; margin:0; }
+    .wrap{ min-height:100svh; display:grid; place-items:center; padding:1.5rem; backdrop-filter:blur(4px); }
+    .card{ width:100%; max-width:420px; border:1px solid var(--border); border-radius:1rem; padding:1.5rem; background:rgba(8,26,19,.55); box-shadow:0 18px 40px rgba(0,0,0,.35); }
+    h1{ margin:0 0 1rem; font-size:1.45rem; }
+    label{ display:block; margin:.75rem 0 .35rem; color:var(--muted); font-size:.9rem; }
+    input, select{ width:100%; max-width:100%; min-width:0; padding:.65rem .75rem; background:#0b1b15; color:var(--fg); border:1px solid var(--border); border-radius:.65rem; }
+    button{ margin-top:1.2rem; width:100%; padding:.75rem; border-radius:.65rem; border:1px solid #1d5a43; background:#123225; color:#dffce9; font-weight:600; cursor:pointer; transition:background .2s ease, border-color .2s ease, box-shadow .2s ease; }
+    button:hover{ background:#1d5a43; border-color:#2f8b60; box-shadow:0 0 18px rgba(119,226,158,.22); }
+    .muted{ color:var(--muted); font-size:.9rem; }
+    .err{ color:#ffb4b4; margin-top:.6rem; min-height:1.2em; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card" aria-labelledby="login-title">
+      <h1 id="login-title">Entrar</h1>
+      <p class="muted">Escolha seu personagem e digite a senha.</p>
+      <label for="selChar">Personagem</label>
+      <select id="selChar"></select>
+
+      <label for="user">Usuário</label>
+      <input id="user" type="text" autocomplete="username" placeholder="ex.: thiago" />
+
+      <label for="pass">Senha</label>
+      <input id="pass" type="password" autocomplete="current-password" placeholder="********" />
+
+      <button id="btnLogin" type="button">Entrar</button>
+      <div class="err" id="err" role="alert" aria-live="polite"></div>
+      <p class="muted">Dica: usuários e senhas já foram criados para cada personagem.</p>
+    </section>
+  </main>
+
+  <script>
+    (function(){
+      async function fetchJSON(url, opts){
+        const response = await fetch(url, Object.assign({ credentials: 'include' }, opts || {}));
+        try { return await response.json(); }
+        catch { return {}; }
+      }
+
+      async function preloadUsers(){
+        const select = document.getElementById('selChar');
+        select.innerHTML = '';
+        try {
+          const res = await fetchJSON('api/players.php');
+          if (res && res.ok && Array.isArray(res.players)){
+            res.players.forEach(player => {
+              const option = document.createElement('option');
+              option.value = player.id;
+              option.textContent = `${player.nome || player.id} (${player.id})`;
+              select.appendChild(option);
+            });
+            if (res.players.length){
+              document.getElementById('user').value = res.players[0].id;
+            }
+          }
+        } catch {}
+      }
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        const me = await fetchJSON('api/me.php');
+        if (me && me.ok){ window.location.href = 'index.html'; return; }
+
+        await preloadUsers();
+        const select = document.getElementById('selChar');
+        const user = document.getElementById('user');
+        const pass = document.getElementById('pass');
+        const err = document.getElementById('err');
+        const btn = document.getElementById('btnLogin');
+
+        select.addEventListener('change', () => { user.value = select.value; });
+        btn.addEventListener('click', async () => {
+          err.textContent = '';
+          const res = await fetchJSON('api/login.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: user.value, password: pass.value })
+          });
+          if (!res || !res.ok){
+            err.textContent = (res && res.error) || 'Falha ao entrar';
+            return;
+          }
+          if (res.is_master){
+            window.location.href = 'master.html';
+          } else {
+            window.location.href = 'index.html';
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Ficha do Personagem</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="player-page">
+  <div class="player-backdrop" aria-hidden="true"></div>
+  <div class="player-shell">
+    <header class="player-topbar">
+      <div class="player-topbar__row">
+        <a class="player-btn player-btn--ghost" href="index.html">Voltar</a>
+        <span class="muted" id="userTag"></span>
+        <span class="player-spacer"></span>
+        <button id="btnSave" class="player-btn" type="button" hidden>Salvar alteracoes</button>
+        <button id="btnLogout" class="player-btn player-btn--ghost player-btn--icon" type="button" aria-label="Sair" title="Sair">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="player-main">
+      <section class="player-hero">
+        <div class="player-hero__media">
+          <img id="playerImage" src="img/default.jpg" alt="Retrato do personagem" />
+          <div class="player-hero__veil"></div>
+        </div>
+        <div class="player-hero__content">
+          <span class="player-hero__badge">Ficha Master</span>
+          <h1 id="playerName" class="player-hero__name">Personagem</h1>
+          <p id="playerSubtitle" class="player-hero__sub">Carregando...</p>
+          <div class="player-hero__metrics">
+            <div class="player-metric">
+              <span class="player-metric__label">Saude</span>
+              <span class="player-metric__value" id="statPv">0/0</span>
+            </div>
+            <div class="player-metric">
+              <span class="player-metric__label">Sanidade</span>
+              <span class="player-metric__value" id="statSan">0/0</span>
+            </div>
+            <div class="player-metric">
+              <span class="player-metric__label">Nivel</span>
+              <span class="player-metric__value" id="statNivel">1</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="player-panel player-panel--skills">
+        <header class="player-panel__header">
+          <div>
+            <h2>Pericias</h2>
+            <p class="player-panel__sub muted">Gerenciadas pelo mestre na pagina Master.</p>
+          </div>
+        </header>
+        <div class="player-panel__body">
+          <div id="skillList" class="player-skill-list">Sem pericias cadastradas.</div>
+        </div>
+      </section>
+
+      <div class="player-columns">
+        <section class="player-panel player-panel--inventory">
+          <header class="player-panel__header">
+            <div>
+              <h2>Inventario</h2>
+              <p class="player-panel__sub muted">Gerencie os itens que acompanham o personagem.</p>
+            </div>
+          </header>
+          <div class="player-panel__body">
+            <div id="invList" class="player-inv-list"></div>
+            <div id="invAdd" class="player-inv-row player-inv-row--new">
+              <input id="addName" placeholder="Novo item" autocomplete="off" />
+              <input id="addQtd" type="number" placeholder="Qtd" min="0" />
+              <button id="btnAdd" class="player-btn player-btn--accent player-btn--icon" type="button" aria-label="Adicionar item">
+                <span aria-hidden="true">+</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="player-panel player-panel--notes">
+          <header class="player-panel__header">
+            <div>
+              <h2>Notas de Campo</h2>
+              <p class="player-panel__sub muted">Contexto, pistas ou pensamentos rapidos.</p>
+            </div>
+          </header>
+          <div class="player-panel__body">
+            <textarea id="notes" class="player-notes" placeholder="Escreva suas notas aqui..."></textarea>
+            <div class="player-panel__footer">
+              <span class="muted" id="saveMsg"></span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/player-v2.js"></script>
+</body>
+</html>
